@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zuri Digital — Nairobi's SME Digital Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f2ec;
+  --cream: #f0ebe0;
+  --gold: #c8a96e;
+  --gold-light: #e8d4a8;
+  --green: #1a3d2b;
+  --green-mid: #2d6a4f;
+  --green-light: #52b788;
+  --accent: #e63946;
+  --gray: #6b7280;
+  --gray-light: #d1cec8;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor { position: fixed; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s, width 0.3s var(--transition), height 0.3s var(--transition), background 0.3s; mix-blend-mode: difference; }
+.cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(200,169,110,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.15s, width 0.3s var(--transition), height 0.3s var(--transition); }
+.cursor.hover { width: 20px; height: 20px; }
+.cursor-ring.hover { width: 60px; height: 60px; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 4rem;
+  transition: all 0.4s var(--transition);
+}
+nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); padding: 1rem 4rem; border-bottom: 1px solid rgba(200,169,110,0.15); }
+.nav-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: -0.03em; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { color: rgba(245,242,236,0.7); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { background: var(--gold); color: var(--black); padding: 0.65rem 1.5rem; border-radius: 100px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.3s var(--transition); letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,169,110,0.3); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 8rem 4rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,61,43,0.4) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 80% 80%, rgba(200,169,110,0.1) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(200,169,110,0.12); border: 1px solid rgba(200,169,110,0.3);
+  padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem;
+  color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem;
+  animation: fadeUp 0.8s var(--transition) 0.1s both;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; animation: pulse 2s infinite; }
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem;
+}
+.hero-h1 .line { display: block; overflow: hidden; }
+.hero-h1 .line span { display: block; animation: slideUp 0.9s var(--transition) both; }
+.hero-h1 .line:nth-child(1) span { animation-delay: 0.2s; }
+.hero-h1 .line:nth-child(2) span { animation-delay: 0.35s; }
+.hero-h1 .line:nth-child(3) span { animation-delay: 0.5s; }
+.hero-h1 .gold { color: var(--gold); }
+.hero-h1 .outline { -webkit-text-stroke: 2px rgba(245,242,236,0.4); color: transparent; }
+.hero-sub { font-size: 1.2rem; color: rgba(245,242,236,0.65); max-width: 520px; line-height: 1.7; margin-bottom: 3rem; animation: fadeUp 0.8s var(--transition) 0.65s both; font-weight: 300; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s var(--transition) 0.8s both; }
+.btn-primary { background: var(--gold); color: var(--black); padding: 1rem 2.5rem; border-radius: 100px; font-weight: 600; text-decoration: none; font-size: 1rem; transition: all 0.3s var(--transition); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,169,110,0.35); }
+.btn-primary svg { transition: transform 0.3s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-ghost { background: transparent; color: var(--white); padding: 1rem 2.5rem; border-radius: 100px; font-weight: 500; text-decoration: none; font-size: 1rem; transition: all 0.3s; border: 1px solid rgba(245,242,236,0.25); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,169,110,0.08); }
+.hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(245,242,236,0.4); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; animation: fadeUp 1s var(--transition) 1.2s both; }
+.scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(200,169,110,0.6), transparent); animation: scrollAnim 2s ease infinite; }
+.hero-float {
+  position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+  width: 420px; animation: fadeLeft 1s var(--transition) 0.5s both;
+}
+.hero-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.2);
+  border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px);
+  position: relative; overflow: hidden;
+}
+.hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--gold); line-height: 1; }
+.hero-stat-label { font-size: 0.75rem; color: rgba(245,242,236,0.5); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.hero-clients { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.client-pill { background: rgba(200,169,110,0.12); border: 1px solid rgba(200,169,110,0.2); border-radius: 100px; padding: 0.3rem 0.75rem; font-size: 0.75rem; color: var(--gold-light); }
+
+/* TICKER */
+.ticker-wrap { overflow: hidden; background: var(--gold); padding: 0.75rem 0; }
+.ticker { display: flex; gap: 3rem; animation: ticker 20s linear infinite; white-space: nowrap; }
+.ticker-item { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--black); text-transform: uppercase; letter-spacing: 0.1em; display: flex; align-items: center; gap: 1rem; }
+.ticker-item::after { content: '✦'; color: var(--green); }
+
+/* SECTIONS GENERAL */
+section { padding: 7rem 4rem; }
+.section-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+.section-title .outline { -webkit-text-stroke: 2px currentColor; color: transparent; }
+
+/* SERVICES */
+#services { background: var(--cream); color: var(--black); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+.services-header .section-title { color: var(--black); }
+.services-header .section-tag { color: var(--green-mid); }
+.services-desc { max-width: 360px; color: rgba(10,10,10,0.6); line-height: 1.7; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(10,10,10,0.1); border: 1.5px solid rgba(10,10,10,0.1); border-radius: 20px; overflow: hidden; }
+.service-card {
+  background: var(--cream);
+  padding: 2.5rem;
+  transition: all 0.4s var(--transition);
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.service-card::before { content: ''; position: absolute; inset: 0; background: var(--green); transform: translateY(100%); transition: transform 0.5s var(--transition); z-index: 0; }
+.service-card:hover::before { transform: translateY(0); }
+.service-card > * { position: relative; z-index: 1; transition: color 0.4s; }
+.service-icon { width: 52px; height: 52px; background: rgba(26,61,43,0.12); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; transition: background 0.4s; }
+.service-card:hover .service-icon { background: rgba(255,255,255,0.15); }
+.service-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--black); transition: color 0.4s; }
+.service-card:hover h3 { color: var(--white); }
+.service-card p { font-size: 0.9rem; color: rgba(10,10,10,0.6); line-height: 1.7; transition: color 0.4s; }
+.service-card:hover p { color: rgba(245,242,236,0.75); }
+.service-card .price { margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--green-mid); transition: color 0.4s; }
+.service-card:hover .price { color: var(--gold); }
+
+/* ABOUT */
+#about { background: var(--black); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.about-visual { position: relative; }
+.about-img-wrap { border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 4/5; background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 50%, rgba(200,169,110,0.3) 100%); }
+.about-img-wrap video, .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.about-badge { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--gold); color: var(--black); border-radius: 16px; padding: 1.5rem; text-align: center; }
+.about-badge-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.about-badge-text { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.about-content .section-tag { color: var(--gold); }
+.about-title { color: var(--white); margin-bottom: 1.5rem; }
+.about-lead { font-size: 1.1rem; color: rgba(245,242,236,0.8); line-height: 1.8; margin-bottom: 1.5rem; font-weight: 300; }
+.about-body { color: rgba(245,242,236,0.55); line-height: 1.8; margin-bottom: 2.5rem; }
+.about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.value-item { display: flex; align-items: flex-start; gap: 0.75rem; }
+.value-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; margin-top: 0.35rem; flex-shrink: 0; }
+.value-text { font-size: 0.9rem; color: rgba(245,242,236,0.7); }
+
+/* WORK / PORTFOLIO */
+#work { background: #0d0d0d; }
+.work-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+.work-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: 1.5rem; }
+.work-item { border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; }
+.work-item:first-child { grid-row: span 2; }
+.work-thumb { width: 100%; height: 100%; min-height: 280px; object-fit: cover; transition: transform 0.6s var(--transition); display: block; }
+.work-item:hover .work-thumb { transform: scale(1.05); }
+.work-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%); display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; opacity: 0; transition: opacity 0.4s; }
+.work-item:hover .work-overlay { opacity: 1; }
+.work-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.work-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--white); }
+.work-placeholder { width: 100%; height: 100%; min-height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.wp1 { background: linear-gradient(135deg, #1a3d2b, #2d6a4f); }
+.wp2 { background: linear-gradient(135deg, #1a1a2e, #16213e); min-height: 200px; }
+.wp3 { background: linear-gradient(135deg, #2d1b00, #6b3a1f); min-height: 200px; }
+
+/* PROCESS */
+#process { background: var(--green); }
+.process-header { text-align: center; margin-bottom: 5rem; }
+.process-header .section-title { color: var(--white); }
+.process-header .section-tag { color: var(--gold-light); }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.process-step { text-align: center; position: relative; }
+.process-step::after { content: '→'; position: absolute; right: -1rem; top: 2.5rem; font-size: 1.5rem; color: rgba(245,242,236,0.3); }
+.process-step:last-child::after { display: none; }
+.step-num { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: rgba(200,169,110,0.25); line-height: 1; margin-bottom: 1rem; }
+.step-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 1.25rem; border: 1px solid rgba(255,255,255,0.15); }
+.step-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+.step-desc { font-size: 0.875rem; color: rgba(245,242,236,0.6); line-height: 1.7; }
+
+/* PRICING */
+#pricing { background: var(--cream); color: var(--black); }
+.pricing-header { text-align: center; margin-bottom: 4rem; }
+.pricing-header .section-title { color: var(--black); }
+.pricing-header .section-tag { color: var(--green-mid); }
+.pricing-toggle { display: flex; align-items: center; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+.toggle-label { font-size: 0.9rem; color: rgba(10,10,10,0.6); }
+.toggle { width: 48px; height: 26px; background: var(--green-mid); border-radius: 100px; cursor: pointer; position: relative; transition: background 0.3s; border: none; }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: white; border-radius: 50%; transition: transform 0.3s; }
+.toggle.yearly::after { transform: translateX(22px); }
+.save-badge { background: var(--green-mid); color: var(--white); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.pricing-card { background: white; border-radius: 20px; padding: 2.5rem; border: 2px solid transparent; transition: all 0.4s var(--transition); position: relative; overflow: hidden; }
+.pricing-card.popular { border-color: var(--green-mid); transform: scale(1.03); }
+.popular-badge { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--green-mid); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pricing-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.12); transform: translateY(-4px); }
+.pricing-card.popular:hover { transform: scale(1.03) translateY(-4px); }
+.plan-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green-mid); margin-bottom: 0.5rem; }
+.plan-price { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--black); line-height: 1; margin-bottom: 0.25rem; }
+.plan-price span { font-size: 1rem; font-weight: 400; color: var(--gray); }
+.plan-desc { font-size: 0.875rem; color: var(--gray); margin-bottom: 2rem; }
+.plan-features { list-style: none; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.plan-features li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: rgba(10,10,10,0.75); }
+.plan-features li::before { content: '✓'; width: 18px; height: 18px; background: rgba(45,106,79,0.12); color: var(--green-mid); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.btn-plan { width: 100%; padding: 0.875rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s var(--transition); text-align: center; border: 2px solid var(--green-mid); background: transparent; color: var(--green-mid); font-family: var(--font-body); }
+.btn-plan.solid { background: var(--green-mid); color: white; }
+.btn-plan:hover { background: var(--green); color: white; border-color: var(--green); transform: translateY(-2px); }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--black); }
+.test-header { text-align: center; margin-bottom: 4rem; }
+.test-header .section-title { color: var(--white); }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.test-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.15); border-radius: 20px; padding: 2rem; position: relative; transition: all 0.4s; }
+.test-card:hover { border-color: rgba(200,169,110,0.4); background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+.test-stars { color: var(--gold); font-size: 0.875rem; margin-bottom: 1.25rem; }
+.test-text { font-size: 0.95rem; color: rgba(245,242,236,0.75); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+.test-author { display: flex; align-items: center; gap: 0.75rem; }
+.test-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; color: var(--black); font-family: var(--font-display); flex-shrink: 0; }
+.test-name { font-weight: 600; font-size: 0.9rem; color: var(--white); }
+.test-role { font-size: 0.8rem; color: rgba(245,242,236,0.45); }
+
+/* CONTACT */
+#contact { background: #0d0d0d; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; }
+.contact-info .section-tag { color: var(--gold); }
+.contact-title { color: var(--white); margin-bottom: 1.5rem; }
+.contact-desc { color: rgba(245,242,236,0.6); line-height: 1.8; margin-bottom: 3rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; }
+.contact-icon { width: 44px; height: 44px; background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.contact-text { color: rgba(245,242,236,0.7); font-size: 0.9rem; }
+.contact-text strong { display: block; color: var(--white); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+.contact-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.15); border-radius: 24px; padding: 2.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.form-group label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(245,242,236,0.5); }
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.2);
+  border-radius: 10px; padding: 0.875rem 1rem; color: var(--white);
+  font-family: var(--font-body); font-size: 0.95rem; outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,242,236,0.3); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group select option { background: #1a1a1a; color: var(--white); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit { width: 100%; padding: 1rem; background: var(--gold); color: var(--black); border: none; border-radius: 100px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: var(--font-body); transition: all 0.3s var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,169,110,0.3); }
+.form-message { display: none; margin-top: 1rem; padding: 0.875rem 1rem; border-radius: 10px; font-size: 0.875rem; text-align: center; }
+.form-message.success { display: block; background: rgba(82,183,136,0.15); border: 1px solid rgba(82,183,136,0.3); color: var(--green-light); }
+.form-message.error { display: block; background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.25); color: #ff6b74; }
+
+/* FOOTER */
+footer { background: var(--black); border-top: 1px solid rgba(200,169,110,0.15); padding: 4rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+.footer-brand { }
+.footer-logo { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; display: block; }
+.footer-logo span { color: var(--gold); }
+.footer-tagline { color: rgba(245,242,236,0.45); font-size: 0.9rem; line-height: 1.7; max-width: 280px; }
+.footer-socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.social-link { width: 38px; height: 38px; background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(245,242,236,0.6); text-decoration: none; font-size: 1rem; transition: all 0.3s; }
+.social-link:hover { background: rgba(200,169,110,0.15); color: var(--gold); border-color: rgba(200,169,110,0.4); transform: translateY(-2px); }
+.footer-col h4 { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); margin-bottom: 1.25rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { color: rgba(245,242,236,0.45); text-decoration: none; font-size: 0.875rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 1rem; }
+.footer-copy { font-size: 0.8rem; color: rgba(245,242,236,0.3); }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-size: 0.8rem; color: rgba(245,242,236,0.3); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--gold); }
+
+/* MOBILE MENU */
+.mobile-menu { position: fixed; inset: 0; background: var(--black); z-index: 200; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transform: translateX(100%); transition: transform 0.5s var(--transition); }
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--white); text-decoration: none; transition: color 0.3s; }
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; cursor: pointer; color: var(--white); background: none; border: none; }
+
+/* VIDEO BG SECTION */
+#video-section { position: relative; height: 500px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.video-bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--green) 0%, #0a2416 50%, #0d1b0e 100%); }
+.video-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.55); }
+.video-content { position: relative; z-index: 2; text-align: center; }
+.video-play { width: 80px; height: 80px; background: rgba(200,169,110,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; cursor: pointer; transition: all 0.3s var(--transition); border: none; font-size: 1.75rem; color: var(--black); }
+.video-play:hover { transform: scale(1.1); background: var(--gold); box-shadow: 0 0 0 20px rgba(200,169,110,0.15); }
+.video-quote { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; color: var(--white); text-align: center; max-width: 700px; line-height: 1.1; letter-spacing: -0.03em; }
+.video-quote em { color: var(--gold); font-style: normal; }
+
+/* STATS BAR */
+.stats-bar { background: var(--green); padding: 4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--white); line-height: 1; }
+.stat-num span { color: var(--gold); }
+.stat-label { font-size: 0.875rem; color: rgba(245,242,236,0.6); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes scrollAnim { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes float { 0%,100% { transform: translateY(-50%) translateY(0); } 50% { transform: translateY(-50%) translateY(-15px); } }
+@keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+.fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.7s var(--transition), transform 0.7s var(--transition); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* VIDEO MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+.modal-content { width: 90%; max-width: 800px; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; text-align: center; padding: 2rem; border: 1px solid rgba(200,169,110,0.2); }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .hero-float { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 1.5rem 2rem; }
+  section { padding: 5rem 2rem; }
+  .stats-bar { padding: 3rem 2rem; }
+  footer { padding: 3rem 2rem; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  #hero { padding: 7rem 2rem 4rem; }
+  .hero-h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .services-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-item:first-child { grid-row: span 1; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.popular { transform: none; }
+  .test-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  nav.scrolled { padding: 1rem 2rem; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+@media (max-width: 480px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Zuri<span>.</span>Digital</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#work" onclick="toggleMenu()">Work</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span></span>
+      Nairobi's SME-First Digital Agency
+    </div>
+    <h1 class="hero-h1">
+      <span class="line"><span>We Make</span></span>
+      <span class="line"><span class="gold">Nairobi</span></span>
+      <span class="line"><span class="outline">Business</span></span>
+      <span class="line"><span>Boom Online.</span></span>
+    </h1>
+    <p class="hero-sub">Websites, SEO, social media, and paid ads — built specifically for Kenya's small businesses. Results you can see, pricing you can afford.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Start Growing
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#work" class="btn-ghost">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="hero-card">
+      <div class="hero-stat-grid">
+        <div class="hero-stat"><div class="hero-stat-num" data-count="120">0</div><div class="hero-stat-label">Clients Served</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-count="340">0</div><div class="hero-stat-label">Campaigns Run</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-count="98">0</div><div class="hero-stat-label">% Satisfaction</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-count="3">0</div><div class="hero-stat-label">Yrs Experience</div></div>
+      </div>
+      <p style="font-size:0.8rem;color:rgba(245,242,236,0.5);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em;">Industries we serve</p>
+      <div class="hero-clients">
+        <span class="client-pill">Hospitality</span>
+        <span class="client-pill">Healthcare</span>
+        <span class="client-pill">Retail</span>
+        <span class="client-pill">Education</span>
+        <span class="client-pill">Logistics</span>
+        <span class="client-pill">Fashion</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Website Design</span>
+    <span class="ticker-item">SEO Optimisation</span>
+    <span class="ticker-item">Social Media Management</span>
+    <span class="ticker-item">Google Ads</span>
+    <span class="ticker-item">Email Marketing</span>
+    <span class="ticker-item">Brand Identity</span>
+    <span class="ticker-item">Analytics & Reporting</span>
+    <span class="ticker-item">Website Design</span>
+    <span class="ticker-item">SEO Optimisation</span>
+    <span class="ticker-item">Social Media Management</span>
+    <span class="ticker-item">Google Ads</span>
+    <span class="ticker-item">Email Marketing</span>
+    <span class="ticker-item">Brand Identity</span>
+    <span class="ticker-item">Analytics & Reporting</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title" style="color:var(--black)">Services Built<br>for <span class="outline" style="-webkit-text-stroke:2px var(--black)">Real Business</span></h2>
+    </div>
+    <p class="services-desc">Every service we offer is designed to bring measurable results — not vanity metrics. We track what matters: calls, clicks, and customers.</p>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Website Design & Dev</h3>
+      <p>Fast, beautiful websites that work on every device. We build on WordPress and Webflow — no flimsy templates, no cutting corners.</p>
+      <div class="price">From KES 15,000 / mo</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <h3>Search Engine Optimisation</h3>
+      <p>Get found on Google when customers search for your services. Local SEO that puts your business at the top of results in Nairobi and beyond.</p>
+      <div class="price">Included in Growth+</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Social Media Management</h3>
+      <p>Consistent, engaging content across Instagram, Facebook, TikTok, and LinkedIn — managed for you so you can focus on running your business.</p>
+      <div class="price">From KES 15,000 / mo</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <h3>Paid Advertising (PPC)</h3>
+      <p>Google Ads and Meta campaigns that target the right people at the right moment. Every shilling tracked, every click accountable.</p>
+      <div class="price">Included in Growth+</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✉️</div>
+      <h3>Email Marketing</h3>
+      <p>Build a loyal customer base with strategic email campaigns — from welcome sequences to monthly newsletters that actually get opened.</p>
+      <div class="price">Included in Pro</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Clear monthly reports that show exactly what's working. No jargon, no spin — just honest numbers and what we'll do next month to improve them.</p>
+      <div class="price">All plans included</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar fade-in">
+  <div class="stat-item"><div class="stat-num"><span data-count="120">0</span>+</div><div class="stat-label">SMEs Served</div></div>
+  <div class="stat-item"><div class="stat-num"><span data-count="340">0</span>+</div><div class="stat-label">Campaigns Delivered</div></div>
+  <div class="stat-item"><div class="stat-num"><span data-count="280">0</span>%</div><div class="stat-label">Avg Traffic Increase</div></div>
+  <div class="stat-item"><div class="stat-num"><span data-count="98">0</span>%</div><div class="stat-label">Client Retention</div></div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <span class="section-tag" style="color:var(--gold)">Portfolio</span>
+      <h2 class="section-title">Real Results.<br><span class="outline">Real Clients.</span></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">View All Projects</a>
+  </div>
+  <div class="work-grid fade-in">
+    <div class="work-item">
+      <div class="work-placeholder wp1">
+        <svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(200,169,110,0.4)" stroke-width="2"/><text x="50" y="58" text-anchor="middle" fill="rgba(200,169,110,0.7)" font-size="28" font-family="serif">ZD</text></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-tag">Hospitality · SEO + Web</div>
+        <div class="work-name">Savanna Lodge Nakuru</div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-placeholder wp2">
+        <svg width="60" height="60" viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="8" fill="none" stroke="rgba(200,169,110,0.4)" stroke-width="2"/><text x="50" y="58" text-anchor="middle" fill="rgba(200,169,110,0.7)" font-size="22" font-family="serif">HC</text></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-tag">Healthcare · Social Media</div>
+        <div class="work-name">HealthCare+ Clinic</div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-placeholder wp3">
+        <svg width="60" height="60" viewBox="0 0 100 100"><polygon points="50,10 90,80 10,80" fill="none" stroke="rgba(200,169,110,0.4)" stroke-width="2"/><text x="50" y="68" text-anchor="middle" fill="rgba(200,169,110,0.7)" font-size="22" font-family="serif">MB</text></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-tag">Retail · Google Ads</div>
+        <div class="work-name">Mama Biashara Store</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO QUOTE SECTION -->
+<div id="video-section">
+  <div class="video-bg"></div>
+  <div class="video-overlay"></div>
+  <div class="video-content">
+    <button class="video-play" onclick="openModal()">▶</button>
+    <p class="video-quote">
+      "Every day without a digital presence<br>is <em>revenue left on the table.</em>"
+    </p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual fade-in">
+      <div class="about-img-wrap">
+        <div style="width:100%;height:100%;min-height:500px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:linear-gradient(135deg,#1a3d2b 0%,#2d6a4f 50%,rgba(200,169,110,0.2) 100%);">
+          <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="rgba(200,169,110,0.3)" stroke-width="1"/><circle cx="60" cy="60" r="35" fill="none" stroke="rgba(200,169,110,0.5)" stroke-width="1"/><text x="60" y="68" text-anchor="middle" fill="rgba(200,169,110,0.8)" font-size="32" font-family="serif" font-weight="bold">ZD</text></svg>
+          <p style="color:rgba(200,169,110,0.6);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Zuri Digital</p>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">3+</div>
+        <div class="about-badge-text">Years in<br>Nairobi</div>
+      </div>
+    </div>
+    <div class="about-content fade-in">
+      <span class="section-tag">About Us</span>
+      <h2 class="section-title about-title">We Started Here.<br>We Build <span class="outline" style="-webkit-text-stroke:2px rgba(245,242,236,0.5)">For Here.</span></h2>
+      <p class="about-lead">Zuri Digital was born in Nairobi out of a simple frustration: great digital agencies existed, but none of them were built for the businesses that actually make this city work.</p>
+      <p class="about-body">We started working with a handful of small businesses — a hair salon in Kilimani, a restaurant in Westlands, a logistics company in Industrial Area. We helped them build their first websites, run their first ad campaigns, and show up on Google for the first time. The results were immediate. The word spread. And here we are.</p>
+      <p class="about-body">Today we work with businesses of all sizes across Nairobi and beyond. But our focus has never changed: affordable digital services that actually deliver, for the businesses that need it most.</p>
+      <div class="about-values">
+        <div class="value-item"><div class="value-dot"></div><div class="value-text">Honest, transparent reporting</div></div>
+        <div class="value-item"><div class="value-dot"></div><div class="value-text">No lock-in contracts</div></div>
+        <div class="value-item"><div class="value-dot"></div><div class="value-text">Results over vanity metrics</div></div>
+        <div class="value-item"><div class="value-dot"></div><div class="value-text">Built for Kenyan businesses</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header fade-in">
+    <span class="section-tag">How It Works</span>
+    <h2 class="section-title">Simple Process.<br><span class="outline" style="-webkit-text-stroke:2px rgba(245,242,236,0.5)">Real Results.</span></h2>
+  </div>
+  <div class="process-grid fade-in">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">☎️</div>
+      <h3 class="step-title">Discovery Call</h3>
+      <p class="step-desc">We start with a free 30-minute call to understand your business, your customers, and your goals.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🗺️</div>
+      <h3 class="step-title">Strategy & Plan</h3>
+      <p class="step-desc">We build a tailored digital strategy with clear deliverables, timelines, and what success looks like.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚀</div>
+      <h3 class="step-title">Build & Launch</h3>
+      <p class="step-desc">Our team gets to work — building your website, setting up campaigns, and creating content. Fast turnaround guaranteed.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">📈</div>
+      <h3 class="step-title">Grow & Report</h3>
+      <p class="step-desc">Every month you get a clear report showing results. We review, optimise, and keep improving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header fade-in">
+    <span class="section-tag">Pricing</span>
+    <h2 class="section-title" style="color:var(--black)">Transparent Pricing.<br><span class="outline" style="-webkit-text-stroke:2px rgba(10,10,10,0.4)">No Surprises.</span></h2>
+    <div class="pricing-toggle">
+      <span class="toggle-label">Monthly</span>
+      <button class="toggle" id="billingToggle" onclick="toggleBilling()"></button>
+      <span class="toggle-label">Yearly <span class="save-badge">Save 15%</span></span>
+    </div>
+  </div>
+  <div class="pricing-grid fade-in">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price" id="price-starter">KES 15,000<span>/mo</span></div>
+      <p class="plan-desc">Perfect for businesses just getting online for the first time.</p>
+      <ul class="plan-features">
+        <li>5-page professional website</li>
+        <li>Mobile-responsive design</li>
+        <li>8 social media posts/month</li>
+        <li>Basic Google My Business setup</li>
+        <li>Monthly performance report</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <button class="btn-plan" onclick="selectPlan('Starter')">Get Started</button>
+    </div>
+    <div class="pricing-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price" id="price-growth">KES 35,000<span>/mo</span></div>
+      <p class="plan-desc">For businesses ready to invest in consistent digital growth.</p>
+      <ul class="plan-features">
+        <li>Everything in Starter</li>
+        <li>Full SEO optimisation</li>
+        <li>16 social posts/month</li>
+        <li>Google Ads management</li>
+        <li>Meta (Facebook/Instagram) Ads</li>
+        <li>Bi-weekly check-in calls</li>
+        <li>Competitor monitoring</li>
+      </ul>
+      <button class="btn-plan solid" onclick="selectPlan('Growth')">Get Started</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price" id="price-pro">KES 75,000<span>/mo</span></div>
+      <p class="plan-desc">The full suite for businesses serious about market leadership.</p>
+      <ul class="plan-features">
+        <li>Everything in Growth</li>
+        <li>Email marketing campaigns</li>
+        <li>Video content (2 reels/month)</li>
+        <li>Advanced analytics dashboard</li>
+        <li>Dedicated Account Manager</li>
+        <li>Priority 24hr support</li>
+        <li>Quarterly strategy review</li>
+      </ul>
+      <button class="btn-plan" onclick="selectPlan('Pro')">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-header fade-in">
+    <span class="section-tag" style="color:var(--gold)">Testimonials</span>
+    <h2 class="section-title" style="color:var(--white)">Clients Who<br><span class="outline">Trust Us</span></h2>
+  </div>
+  <div class="test-grid fade-in">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Before Zuri, my restaurant had no online presence at all. Within 3 months we were showing up on Google, getting bookings from Instagram, and our revenue had increased by 40%. These people actually deliver."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:var(--gold)">JM</div>
+        <div><div class="test-name">James Mwangi</div><div class="test-role">Owner, Savanna Grill, Westlands</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"We tried a bigger agency first and were paying three times as much for half the results. Zuri understood our clinic's needs from day one. The website they built is something we're genuinely proud of."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:var(--green-light)">AK</div>
+        <div><div class="test-name">Dr. Amina Kariuki</div><div class="test-role">Director, HealthCare+ Clinic, Karen</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"The monthly reports are what sold me. I can see exactly where every shilling is going and what it's doing. No agency had ever shown me that before. Our online sales are now 60% of total revenue."</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:var(--accent)">FO</div>
+        <div><div class="test-name">Faith Odhiambo</div><div class="test-role">Founder, Mama Biashara, Gikomba</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <span class="section-tag">Contact Us</span>
+      <h2 class="section-title contact-title">Let's Build<br>Something <span class="outline" style="-webkit-text-stroke:2px rgba(245,242,236,0.35)">Together.</span></h2>
+      <p class="contact-desc">Ready to get started? Send us a message and we'll get back to you within 24 hours with a free assessment of your current digital presence.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text"><strong>Location</strong>Westlands, Nairobi, Kenya</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text"><strong>Phone / WhatsApp</strong>+254 795 910 510</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text"><strong>Email</strong>cpaul7856@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-text"><strong>Office Hours</strong>Mon–Fri, 8am–6pm EAT</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="fname" placeholder="e.g. James Mwangi" required>
+            </div>
+            <div class="form-group">
+              <label>Business Name</label>
+              <input type="text" id="bname" placeholder="Your company name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="hello@yourbusiness.co.ke" required>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" id="phone" placeholder="+254 795 910 510">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service You're Interested In</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Website Design & Development</option>
+              <option>SEO Optimisation</option>
+              <option>Social Media Management</option>
+              <option>Google / Meta Ads</option>
+              <option>Email Marketing</option>
+              <option>Full Package (Pro)</option>
+              <option>Not sure — I need advice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Us About Your Business *</label>
+            <textarea id="message" placeholder="What does your business do? What are your main goals? What's your biggest challenge right now?" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            <span id="btnText">Send Message</span>
+            <span id="btnIcon">→</span>
+          </button>
+          <div class="form-message" id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Zuri<span>.</span>Digital</span>
+      <p class="footer-tagline">Nairobi's SME-focused digital agency. We make small businesses big online.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">f</a>
+        <a href="#" class="social-link" title="LinkedIn">in</a>
+        <a href="#" class="social-link" title="TikTok">♪</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Website Design</a></li>
+        <li><a href="#services">SEO</a></li>
+        <li><a href="#services">Social Media</a></li>
+        <li><a href="#services">Google Ads</a></li>
+        <li><a href="#services">Email Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Packages</h4>
+      <ul class="footer-links">
+        <li><a href="#pricing">Starter — KES 15k</a></li>
+        <li><a href="#pricing">Growth — KES 35k</a></li>
+        <li><a href="#pricing">Pro — KES 75k</a></li>
+        <li><a href="#contact">Custom Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Zuri Digital by Chris Paul. All rights reserved. Nairobi, Kenya.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal" onclick="closeModal(event)">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-content">
+    <div>
+      <p style="font-size:3rem;margin-bottom:1rem">🎬</p>
+      <p style="font-size:1.1rem;color:rgba(255,255,255,0.8);line-height:1.7">Agency showreel coming soon.<br><br>In the meantime, <a href="#contact" onclick="closeModal()" style="color:var(--gold)">get in touch</a> and we'll walk you through our work personally.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; cursorRing.style.left = rx+'px'; cursorRing.style.top = ry+'px'; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a,button,.service-card,.work-item,.pricing-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// COUNTER ANIMATION
+function animateCount(el, target, suffix='') {
+  let start = 0;
+  const dur = 1800;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const prog = Math.min((timestamp - start) / dur, 1);
+    const val = Math.floor(prog * target);
+    el.textContent = val + suffix;
+    if (prog < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(step);
+}
+
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // counter elements
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        animateCount(el, parseInt(el.dataset.count));
+      });
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Hero stat counters on load
+setTimeout(() => {
+  document.querySelectorAll('.hero-stat-num[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const suffix = target === 98 ? '+' : '+';
+    animateCount(el, target, suffix);
+  });
+}, 1200);
+
+// BILLING TOGGLE
+let isYearly = false;
+const prices = { starter: [15000, 12750], growth: [35000, 29750], pro: [75000, 63750] };
+function toggleBilling() {
+  isYearly = !isYearly;
+  document.getElementById('billingToggle').classList.toggle('yearly', isYearly);
+  document.getElementById('price-starter').innerHTML = `KES ${prices.starter[isYearly?1:0].toLocaleString()}<span>/mo</span>`;
+  document.getElementById('price-growth').innerHTML = `KES ${prices.growth[isYearly?1:0].toLocaleString()}<span>/mo</span>`;
+  document.getElementById('price-pro').innerHTML = `KES ${prices.pro[isYearly?1:0].toLocaleString()}<span>/mo</span>`;
+}
+
+// SELECT PLAN — scroll to contact and prefill
+function selectPlan(plan) {
+  const svcSelect = document.getElementById('service');
+  svcSelect.value = 'Full Package (Pro)';
+  if(plan==='Starter') svcSelect.value='Website Design & Development';
+  if(plan==='Growth') svcSelect.value='Google / Meta Ads';
+  document.getElementById('message').value = `Hi, I'm interested in the ${plan} package. Please get in touch with me.`;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+
+// CONTACT FORM
+async function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('formMsg');
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const business = document.getElementById('bname').value.trim();
+  const service = document.getElementById('service').value;
+
+  msg.className = 'form-message';
+  if (!name || !email || !message) {
+    msg.textContent = 'Please fill in your name, email, and message.';
+    msg.className = 'form-message error';
+    return;
+  }
+
+  btn.disabled = true;
+  document.getElementById('btnText').textContent = 'Sending...';
+  document.getElementById('btnIcon').textContent = '⏳';
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, business, service, message })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      msg.textContent = data.message;
+      msg.className = 'form-message success';
+      document.getElementById('btnText').textContent = 'Sent! ✓';
+      document.getElementById('btnIcon').textContent = '';
+      document.getElementById('contactForm').reset();
+    } else {
+      msg.textContent = data.message || 'Something went wrong. Please try again.';
+      msg.className = 'form-message error';
+      btn.disabled = false;
+      document.getElementById('btnText').textContent = 'Send Message';
+      document.getElementById('btnIcon').textContent = '→';
+    }
+  } catch (err) {
+    msg.textContent = 'Network error. Please check your connection and try again.';
+    msg.className = 'form-message error';
+    btn.disabled = false;
+    document.getElementById('btnText').textContent = 'Send Message';
+    document.getElementById('btnIcon').textContent = '→';
+  }
+}
+
+// VIDEO MODAL
+function openModal() {
+  document.getElementById('videoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('videoModal') || e.target.tagName === 'BUTTON') {
+    document.getElementById('videoModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal({target:document.getElementById('videoModal')}); });
+
+// SMOOTH NAV LINKS
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+// PARALLAX SUBTLE HERO
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('#hero .hero-bg');
+  if (hero) hero.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+});
+</script>
+</body>
+</html>
